@@ -1,0 +1,193 @@
+===============================================
+CARA MENJALANKAN PROJECT UAS RESTORAN
+===============================================
+
+LANGKAH CEPAT:
+===============================================
+
+1. Pastikan MySQL Running (Start dari Laragon/XAMPP)
+
+2. Buat Database
+   - Buka phpMyAdmin: http://localhost/phpmyadmin
+   - Buat database baru: db_uas_restoran
+
+3. Install Dependencies (jika belum)
+   cd uas-restoran
+   composer install
+
+4. Jalankan Migration & Seeder
+   php artisan migrate:fresh --seed
+
+5. Jalankan Server
+   php artisan serve
+
+6. Buka Browser
+   http://localhost:8000
+
+7. Login Admin
+   Username: admin
+   Password: admin123
+
+===============================================
+FITUR YANG TERSEDIA:
+===============================================
+
+PUBLIC (Tanpa Login):
+- Home page dengan daftar menu
+- Detail menu
+- Tentang restoran
+
+ADMIN (Setelah Login):
+- Dashboard dengan statistik
+- CRUD Menu (Create, Read, Update, Delete)
+- Upload Gambar Menu
+- Export PDF
+- DataTables dengan Search & Sort
+- SweetAlert konfirmasi delete
+
+===============================================
+TEKNOLOGI:
+===============================================
+
+Backend:
+- Laravel 12
+- PHP 8.3
+- MySQL
+
+Frontend:
+- Bootstrap 5
+- Font Awesome
+- DataTables
+- SweetAlert2
+- jQuery
+
+===============================================
+TROUBLESHOOTING:
+===============================================
+
+Jika error connection MySQL:
+- Pastikan MySQL running
+- Check file .env (DB_USERNAME dan DB_PASSWORD)
+
+Jika error key not set:
+- php artisan key:generate
+
+Jika error storage:
+- php artisan storage:link
+
+Jika error cache:
+- php artisan config:clear
+- php artisan cache:clear
+- php artisan route:clear
+
+===============================================
+STRUKTUR PROJECT:
+===============================================
+
+app/
+├── Http/Controllers/
+│   ├── AuthController.php       -> Login/Logout
+│   ├── DashboardController.php  -> Dashboard Admin
+│   ├── HomeController.php       -> Public Home
+│   ├── MenuController.php       -> CRUD Menu
+│   └── PDFController.php        -> Export PDF
+└── Models/
+    ├── Menu.php                 -> Model Menu
+    └── User.php                 -> Model User
+
+database/
+├── migrations/                  -> Database Schema
+├── seeders/                     -> Data Dummy
+└── factories/                   -> Factory untuk Testing
+
+resources/views/
+├── layouts/                     -> Template Layout
+├── auth/                        -> Login Page
+├── admin/                       -> Admin Pages
+├── home.blade.php              -> Public Home
+└── detail.blade.php            -> Detail Menu
+
+routes/
+└── web.php                      -> Routing
+
+===============================================
+DATA SEEDER:
+===============================================
+
+User Admin:
+- Username: admin
+- Password: admin123
+
+Menu (15 items):
+- Nasi Goreng Spesial
+- Mie Ayam Bakso
+- Ayam Bakar Madu
+- Soto Ayam
+- Rendang Daging
+- Gado-Gado
+- Sate Ayam
+- Bakso Jumbo
+- Nasi Uduk
+- Ayam Geprek
+- Es Teh Manis
+- Jus Alpukat
+- Kopi Susu
+- Jus Jeruk
+- Es Campur
+
+===============================================
+VALIDASI FORM:
+===============================================
+
+ID Menu:
+- Wajib diisi
+- Harus unique
+
+Nama Menu:
+- Wajib diisi
+- Minimal 3 karakter
+
+Kategori:
+- Wajib diisi
+- Pilihan: Makanan Utama, Makanan Ringan, Minuman, Dessert
+
+Harga:
+- Wajib diisi
+- Harus numeric
+
+Deskripsi:
+- Wajib diisi
+
+Gambar:
+- Optional
+- Format: JPG, JPEG, PNG
+- Maksimal: 2MB
+
+===============================================
+EXPORT PDF:
+===============================================
+
+Menu: Dashboard -> Export PDF
+Atau akses: http://localhost:8000/export-pdf
+
+File akan didownload dengan nama:
+laporan-menu-restoran.pdf
+
+Isi PDF:
+- Header restoran
+- Tabel semua menu
+- Total menu & kategori
+- Footer
+
+===============================================
+CONTACT:
+===============================================
+
+Jika ada pertanyaan atau error:
+1. Baca README_INSTALASI.md untuk detail lengkap
+2. Check troubleshooting section
+3. Pastikan semua requirement terpenuhi
+
+===============================================
+SELAMAT MENGERJAKAN UAS!
+===============================================
